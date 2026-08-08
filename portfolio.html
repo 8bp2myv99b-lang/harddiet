@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Name — Portfolio</title>
+
+<!--
+  ============================================================
+  WELCOME! This file is 100% plain HTML/CSS. No builder, no
+  plugins, no server needed. Just open it in a browser (double
+  click it, or drag it into a browser tab) and you'll see it
+  render live. Every time you save a change and refresh the
+  browser tab, you'll see the update. That's the whole workflow.
+
+  Sections in this file, in order:
+    1. <style>  — all the visual rules (colors, spacing, sizing)
+    2. <body>   — the actual content (text, links)
+    3. Comments — marked like this one, explaining each part
+
+  Nothing here is "wrong" to change. Try editing a number and
+  refreshing the page to see what happens — that's the fastest
+  way to learn what each line does.
+  ============================================================
+-->
+
+<style>
+  /* ---------- GLOBAL RESET ----------
+     Browsers add their own default margins/padding to <body>.
+     Setting them to 0 gives you a blank canvas to work from,
+     instead of fighting invisible default spacing. */
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #111;
+
+    /* ---------- BACKGROUND IMAGE ----------
+       background-image points at a file. "images/snakeskin.jpg"
+       is a RELATIVE path — it means "look in a folder called
+       images, sitting right next to this HTML file." That's why
+       the images folder has to travel with the HTML file: if you
+       move one without the other, the background will break.
+
+       background-size: cover means "scale the image so it always
+       fills the whole browser window, cropping if needed, instead
+       of tiling or stretching oddly."
+
+       background-attachment: fixed means the image stays still
+       while you scroll the page content over the top of it — a
+       nice subtle effect. Change to "scroll" if you'd rather it
+       move with the page. */
+    background-image: url('images/snakeskin.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* ---------- THE INTRO BLOCK ----------
+     A simple wrapper for your name + short bio, kept narrow
+     so lines of text don't stretch uncomfortably wide on
+     big screens.
+
+     Because the background is now a busy photo instead of a
+     flat color, plain text on top of it gets hard to read.
+     The fix here is a semi-transparent white panel BEHIND the
+     text (background-color with the 4th "alpha" number below 1
+     means partly see-through), plus a little blur of whatever
+     is behind it (backdrop-filter) and rounded corners so it
+     reads as a deliberate card, not a mistake. */
+  .intro {
+    max-width: 600px;
+    margin-bottom: 50px;
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(3px);
+    padding: 24px 28px;
+    border-radius: 4px;
+  }
+
+  .intro h1 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+  }
+
+  .intro p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  /* ---------- THE PROJECT LIST ----------
+     This is the Closky-style technique: a container with a
+     FIXED width that changes at different screen sizes, using
+     "media queries" (the @media rules below). Each rule says
+     "if the browser window is at least this wide, make the
+     box this many pixels wide." That's how the list stays
+     readable on a phone AND fills more space on a desktop,
+     without using percentages or flexbox. */
+  .project-list {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(3px);
+    padding: 20px 28px;
+    border-radius: 4px;
+    box-sizing: border-box; /* keeps the padding from adding
+                                to the width you set below, so
+                                the media-query widths still
+                                line up exactly */
+  }
+
+  @media (min-width: 480px) {
+    .project-list { width: 420px; }
+  }
+  @media (min-width: 800px) {
+    .project-list { width: 650px; }
+  }
+  @media (min-width: 1200px) {
+    .project-list { width: 850px; }
+  }
+
+  /* Each project is one link. display:block makes each <a>
+     take up its own full line, like a list item, even though
+     it's not technically inside a <ul>/<li>. */
+  .project-list a {
+    display: block;
+    padding: 6px 0;
+    font-size: 18px;
+    text-decoration: none;
+    color: #111;
+    border-bottom: 1px solid #e5e5e0;
+  }
+
+  .project-list a:hover {
+    color: #b5443c;
+  }
+
+  /* This class marks a retired/old project — the strikethrough
+     shows history instead of hiding it, same idea as Closky's
+     site crossing out dead links rather than deleting them. */
+  .retired {
+    text-decoration: line-through;
+    color: #999 !important;
+  }
+
+  .year-tag {
+    font-size: 13px;
+    color: #999;
+    margin-left: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<!--
+  ============================================================
+  HIDDEN SIGNATURE — this is a little tradition from the
+  Closky site: putting something invisible in the page source
+  that only shows up if someone views the page's HTML code.
+  Nobody sees this unless they go looking. Totally optional,
+  but a fun personal touch. Replace with your own message,
+  or delete this comment entirely.
+  ============================================================
+
+  hello, curious person. you found the secret comment.
+  — [your name], [year]
+-->
+
+<div class="intro">
+  <h1>Your Name</h1>
+  <p>
+    A short line about who you are and what you make —
+    design, photography, writing, whatever it is. Two or
+    three sentences is plenty. This is the only "normal"
+    paragraph on the page; everything below is the list.
+  </p>
+</div>
+
+<!-- ====================================================
+     PROJECT LIST
+     Add one <a> per project. Copy-paste a line and edit
+     the href (the link) and the text between > and </a>.
+     Give real projects real links — even a placeholder
+     page, an Instagram post, or a Google Doc works while
+     you're starting out.
+     ==================================================== -->
+<div class="project-list">
+
+  <a href="https://example.com/project-one" target="_blank">
+    Project One <span class="year-tag">2026</span>
+  </a>
+
+  <a href="https://example.com/project-two" target="_blank">
+    Project Two <span class="year-tag">2025</span>
+  </a>
+
+  <a href="https://example.com/project-three" target="_blank">
+    Project Three <span class="year-tag">2025</span>
+  </a>
+
+  <!-- Retired/old project example — note the "retired" class
+       added, and no target="_blank" since it's not a live link -->
+  <a href="#" class="retired">
+    Old Project (archived) <span class="year-tag">2021</span>
+  </a>
+
+  <a href="mailto:you@example.com">
+    Contact
+  </a>
+
+</div>
+
+</body>
+</html>
